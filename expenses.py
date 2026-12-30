@@ -10,6 +10,7 @@ def main():
     add.add_argument("category")
 
     sub.add_parser("list", help="List all expenses")
+    sub.add_parser("summary", help="Total spending by category")
     args = parser.parse_args()
 
     db = sqlite3.connect("expenses.db")
@@ -24,6 +25,10 @@ def main():
             db.execute("INSERT INTO expenses (cents, category) VALUES (?, ?)",
                        (round(args.amount * 100), args.category))
         print("Added.")
+    elif args.command == "summary":
+        query = "SELECT category, SUM(cents) FROM expenses GROUP BY category"
+        for category, cents in db.execute(query):
+            print(f"{category}: ${cents / 100:.2f}")
     else:
         for row_id, date, cents, category in db.execute("SELECT * FROM expenses"):
             print(f"{row_id}  {date}  ${cents / 100:.2f}  {category}")
