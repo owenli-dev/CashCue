@@ -5,6 +5,7 @@ A command-line personal finance tracker for recording and reviewing expenses, bu
 ## Features
 - Add an expense with an amount and category
 - List all saved expenses with their dates
+- Summarizes spending by category
 
 ## Requirements
 Python 3. No extra packages needed.
@@ -18,6 +19,5 @@ python3 expenses.py list
 ```
 
 ## Roadmap
-- [ ] Summarize spending by category
 - [ ] Delete expenses
 - [ ] Add tests
