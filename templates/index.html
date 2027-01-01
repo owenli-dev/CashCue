@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CashCue</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<svg hidden fill="none">
+  <symbol id="food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+  <symbol id="bus" viewBox="0 0 24 24"><path d="M5 17V5q7-3 14 0v12zM5 11h14M8 17v3M16 17v3"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11zM8 8h.01"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M5 21V10M12 21V3M19 21v-7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<header><img src="{{ url_for('static', filename='logo.svg') }}" alt=""> CashCue</header>
+
+<main>
+{% if view == "home" %}
+  <section>
+    <h1>Total spent</h1>
+    <p class="big">{{ total|money }}</p>
+    <a class="button" href="/add">Add expense</a>
+  </section>
+  <section>
+    <h2>Recent expenses</h2>
+    {% for id, date, cents, label, icon, colour in expenses[:4] %}
+      <div class="row" style="--c: {{ colour }}">
+        <span class="icon"><svg><use href="#{{ icon }}"/></svg></span>
+        <span>{{ label }}<small>{{ date }}</small></span><b>{{ cents|money }}</b>
+      </div>
+    {% else %}<p>No expenses yet. Add your first one.</p>{% endfor %}
+  </section>
+
+{% elif view == "spending" %}
+  <section>
+    <h1>{{ "All spending categories" if show_all else "Top spending categories" }}</h1>
+    <small>All time</small>
+    <div class="donut" style="background: conic-gradient({{ donut }})">
+      <div><p class="big">{{ total|money }}</p><small>spent in total</small></div>
+    </div>
+    {% for label, icon, colour, cents in (categories if show_all else categories[:4]) %}
+      <div class="row" style="--c: {{ colour }}">
+        <span class="icon"><svg><use href="#{{ icon }}"/></svg></span>
+        <span>{{ label }}</span><b>{{ cents|money }}</b>
+      </div>
+    {% else %}<p>No spending yet. Add an expense to see your chart.</p>{% endfor %}
+    {% if categories|length > 4 %}
+      <a class="link" href="{{ '/spending' if show_all else '/spending?all=1' }}">
+        {{ "Show top categories" if show_all else "View all categories" }}</a>
+    {% endif %}
+  </section>
+
+{% elif view == "add" %}
+  <section>
+    <h1>Add expense</h1>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post">
+      <label>Amount ($)
+        <input name="amount" type="number" step="0.01" min="0.01" required value="{{ form.get('amount', '') }}">
+      </label>
+      <label>Category
+        <input name="category" list="cats" required value="{{ form.get('category', '') }}" placeholder="Pick one or type your own">
+      </label>
+      <datalist id="cats">{% for key in styles %}<option value="{{ key }}">{% endfor %}</datalist>
+      <button class="button">Add expense</button>
+    </form>
+  </section>
+
+{% else %}
+  <section>
+    <h1>History</h1>
+    {% for id, date, cents, label, icon, colour in expenses %}
+      <div class="row" style="--c: {{ colour }}">
+        <span class="icon"><svg><use href="#{{ icon }}"/></svg></span>
+        <span>{{ label }}<small>{{ date }}</small></span><b>{{ cents|money }}</b>
+        <form method="post" action="/delete/{{ id }}" onsubmit="return confirm('Delete this expense?')">
+          <button class="delete">Delete</button>
+        </form>
+      </div>
+    {% else %}<p>No expenses yet.</p>{% endfor %}
+  </section>
+{% endif %}
+</main>
+
+<nav>
+  {% for key, url, icon, label in [("home","/","home","Home"), ("add","/add","plus","Add"), ("spending","/spending","chart","Spending"), ("history","/history","list","History")] %}
+    <a href="{{ url }}" {% if view == key %}aria-current="page"{% endif %}><span><svg><use href="#{{ icon }}"/></svg></span>{{ label }}</a>
+  {% endfor %}
+</nav>
+</body>
+</html>
