@@ -1,5 +1,8 @@
 import argparse
 import sqlite3
+import os
+from urllib.parse import urlsplit
+
 from pathlib import Path
 
 from flask import Flask, redirect, render_template, request, url_for
@@ -7,6 +10,20 @@ from flask import Flask, redirect, render_template, request, url_for
 from expenses import parse_amount, parse_category
 
 app = Flask(__name__)
+@app.before_request
+def protect():
+    # block forms submitted from other websites
+    origin = request.headers.get("Origin")
+    if request.method == "POST" and origin and urlsplit(origin).netloc != request.host:
+        return "Forbidden", 403
+    password = os.environ.get("CASHCUE_PASSWORD")
+    if not password:
+        if request.host.split(":")[0] in ("127.0.0.1", "localhost"):
+            return None
+        return "Password not set", 503
+    auth = request.authorization
+    if not auth or auth.password != password:
+        return "Login required", 401, {"WWW-Authenticate": 'Basic realm="CashCue"'}
 DB_PATH = Path(__file__).parent / "expenses.db"
 
 # category: (label, icon, colour)
