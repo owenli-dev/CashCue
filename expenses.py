@@ -11,6 +11,8 @@ def main():
 
     sub.add_parser("list", help="List all expenses")
     sub.add_parser("summary", help="Total spending by category")
+    delete = sub.add_parser("delete", help="Delete an expense by ID")
+    delete.add_argument("id", type=int)
     args = parser.parse_args()
 
     db = sqlite3.connect("expenses.db")
@@ -29,6 +31,13 @@ def main():
         query = "SELECT category, SUM(cents) FROM expenses GROUP BY category"
         for category, cents in db.execute(query):
             print(f"{category}: ${cents / 100:.2f}")
+    elif args.command == "delete":
+        with db:
+            cursor = db.execute("DELETE FROM expenses WHERE id = ?", (args.id,))
+        if cursor.rowcount:
+            print(f"Deleted expense {args.id}.")
+        else:
+            print(f"No expense with ID {args.id}.")
     else:
         for row_id, date, cents, category in db.execute("SELECT * FROM expenses"):
             print(f"{row_id}  {date}  ${cents / 100:.2f}  {category}")
