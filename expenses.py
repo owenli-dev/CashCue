@@ -1,13 +1,29 @@
 import argparse
 import sqlite3
+import math
+
+def parse_amount(text):
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a number")
+    if not math.isfinite(value) or round(value * 100) <= 0:
+        raise argparse.ArgumentTypeError("amount must be at least 0.01")
+    return value
+
+def parse_category(text):
+    category = text.strip().lower()
+    if not category:
+        raise argparse.ArgumentTypeError("category cannot be blank")
+    return category
 
 def main():
     parser = argparse.ArgumentParser(description="Track your expenses")
     sub = parser.add_subparsers(dest="command", required=True)
 
     add = sub.add_parser("add", help="Add an expense")
-    add.add_argument("amount", type=float)
-    add.add_argument("category")
+    add.add_argument("amount", type=parse_amount)
+    add.add_argument("category", type=parse_category)
 
     sub.add_parser("list", help="List all expenses")
     sub.add_parser("summary", help="Total spending by category")
