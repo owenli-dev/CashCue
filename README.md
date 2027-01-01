@@ -3,6 +3,7 @@
 ![Tests](https://github.com/owenli-dev/CashCue/actions/workflows/tests.yml/badge.svg)
 
 A personal expense tracker with a command-line tool and a web app, built with Python, Flask and SQLite.
+<img width="1919" height="1031" alt="CashCueWebsite" src="https://github.com/user-attachments/assets/2839d64e-6715-4f70-82de-5e5cd01c7a72" />
 
 ## Features
 - Add, list and delete expenses
