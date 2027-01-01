@@ -1,23 +1,38 @@
 # CashCue
 
-A command-line personal finance tracker for recording and reviewing expenses, built with Python and SQLite.
+![Tests](https://github.com/owenli-dev/CashCue/actions/workflows/tests.yml/badge.svg)
+
+A personal expense tracker with a command-line tool and a web app, built with Python, Flask and SQLite.
 
 ## Features
-- Add an expense with an amount and category
-- List all saved expenses with their dates
-- Summarizes spending by category
-- Deletes expenses that are added by the user, with error handling for items with ids which don't exist.
+- Add, list and delete expenses
+- See totals by category, with a chart on the website
+- Input validation shared by both interfaces
+- Password protection for online use
 
-## Requirements
-Python 3. No extra packages needed.
-
-## Usage
+## Setup
 ```bash
 git clone https://github.com/owenli-dev/CashCue.git
 cd CashCue
-python3 expenses.py add 12.50 food
-python3 expenses.py list
+pip install -r requirements.txt
+```
+On Windows, use `py -m pip` for `pip` and `py` for `python`.
+
+## Web app
+```bash
+python app.py
+```
+Open http://127.0.0.1:5000. When hosting it online, set the `CASHCUE_PASSWORD` environment variable.
+
+## Command line
+```bash
+python expenses.py add 12.50 food
+python expenses.py list
+python expenses.py summary
+python expenses.py delete 1
 ```
 
-## Roadmap
-- [ ] Add tests
+## Tests
+```bash
+python -m pytest
+```
