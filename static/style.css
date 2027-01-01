@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 30rem; padding: 1rem 1rem 8rem; font-family: Figtree, sans-serif; background: #f3f7f5; color: #17231f; }
+header { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+header img { width: 2.5rem; }
+section { background: #fff; border: 1px solid #dde5e1; border-radius: 1rem; padding: 1.25rem; margin-bottom: 1rem; }
+h1, h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+small { display: block; color: #5f6f69; }
+.big { font-size: 2rem; font-weight: 700; margin: .25rem 0; }
+.donut { width: 14rem; aspect-ratio: 1; margin: 1.5rem auto; border-radius: 50%; display: grid; place-items: center; }
+.donut > div { width: 12.4rem; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-content: center; text-align: center; }
+.row { display: flex; align-items: center; gap: .9rem; padding: .9rem 0; border-bottom: 1px solid #e8eeeb; }
+.row b { margin-left: auto; font-weight: 600; }
+.icon { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 10%, white); }
+svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.button { display: block; width: 100%; padding: .9rem; border: 0; border-radius: 2rem; background: #0f766e; color: #fff; font: 600 1rem Figtree, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.link { display: block; text-align: center; margin-top: 1rem; color: #0f766e; }
+label { display: block; margin: 1rem 0; font-weight: 600; }
+input { display: block; width: 100%; margin-top: .35rem; padding: .8rem; border: 1px solid #b8c6c0; border-radius: .6rem; font: inherit; }
+.delete { border: 0; background: none; color: #b42318; cursor: pointer; font: inherit; }
+.error { color: #b42318; }
+nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 30rem); display: flex; justify-content: space-around; padding: .75rem; background: #12261f; border-radius: 1.5rem 1.5rem 0 0; }
+nav a { display: grid; justify-items: center; gap: .25rem; color: #cbd8d2; text-decoration: none; font-size: .85rem; }
+nav span { display: grid; place-items: center; width: 4rem; height: 2.25rem; border-radius: 2rem; }
+nav [aria-current] { color: #fff; font-weight: 700; }
+nav [aria-current] span { background: #c8f263; color: #12261f; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
